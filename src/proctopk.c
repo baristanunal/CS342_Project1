@@ -12,10 +12,12 @@ int main(){
     int pid;
     pid = fork();
     if( pid > 0 ){
-        // child
+        // parent
+        printf( "parent: %d benim pid: %d\n", pid, getpid() );
     }
     else if( pid == 0 ){
-        // parent
+        // child
+        printf( "child: %d benim pid: %d\n", pid, getpid() );
     }
     else if( pid < 0 ){
         // error

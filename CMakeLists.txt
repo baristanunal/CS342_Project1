@@ -1,3 +1,6 @@
+# auto-ignore build directory
+file(GENERATE OUTPUT .gitignore CONTENT "*")
+
 cmake_minimum_required(VERSION 3.20)
 project(CS342_Project1 C)
 

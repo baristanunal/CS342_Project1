@@ -1,6 +1,5 @@
 file(REMOVE_RECURSE
   "CMakeFiles/CS342_Project1.dir/src/proctopk.c.o"
-  "CMakeFiles/CS342_Project1.dir/src/proctopk.c.o.d"
   "CS342_Project1"
   "CS342_Project1.pdb"
 )
