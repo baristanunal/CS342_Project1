@@ -8,36 +8,61 @@
 #include <unistd.h>
 #include <sys/wait.h>
 
+int create_tree( int pid, int k ){
+
+    if( pid > 0 ){
+
+        int pids[ k ];
+
+        // parent
+        for( int i = 0; i < k; i++ ){
+
+            pids[ i ] = fork();
+            printf( "parent: %d benim pid: %d\n", pids[i], getpid() );
+        }
+
+    }
+    else if( pid == 0 ){
+        // left child
+        printf( "child: %d benim pid: %d\n", pid, getpid() );
+    }
+    else if( pid < 0 ){
+        // error
+    }
+
+}
+
 int main(){
 
-    int pid1;
-    pid1 = fork();
+    int k = 10;
 
-    if( pid1 > 0 ){
+    for( int i = 0; i < k; i++ ){
 
-        int pid2;
-        pid2 = fork();
+        int pid;
+        pid = fork();
 
-        if( pid2 > 0 ){
+        if( pid == 0 ){
+            // child
+            printf( "CHILD | i: %d, child pid: %d, my pid: %d\n", i, pid, getpid() );
+            exit(0);
+        }
+
+        else if( pid > 0 ){
             // parent
-            wait(NULL);
-            printf( "parent: %d benim pid: %d\n", pid2, getpid() );
+            if( k == i + 1 ) {
+                while( wait(NULL) > 0 );
+                printf( "PARENT | i: %d, child pid: %d, my pid: %d\n", i, pid, getpid() );
+            }
         }
-        else if( pid2 == 0 ){
-            // right child
-            printf( "right child: %d benim pid: %d\n", pid2, getpid() );
-        }
-        else if( pid2 < 0 ){
+
+        else if( pid < 0 ){
             // error
         }
 
     }
-    else if( pid1 == 0 ){
-        // left child
-        printf( "left child: %d benim pid: %d\n", pid1, getpid() );
-    }
-    else if( pid1 < 0 ){
-        // error
-    }
+
+
+
+
 
 };
