@@ -9,6 +9,7 @@
 
 int main(){
 
+    //create process with pid.
     int pid;
     pid = fork();
     if( pid > 0 ){
