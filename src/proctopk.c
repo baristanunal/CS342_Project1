@@ -6,21 +6,37 @@
 
 #include <stdio.h>
 #include <unistd.h>
+#include <sys/wait.h>
 
 int main(){
 
-    //create process with pid.
-    int pid;
-    pid = fork();
-    if( pid > 0 ){
-        // parent
-        printf( "parent: %d benim pid: %d\n", pid, getpid() );
+    int pid1;
+    pid1 = fork();
+
+    if( pid1 > 0 ){
+
+        int pid2;
+        pid2 = fork();
+
+        if( pid2 > 0 ){
+            // parent
+            wait(NULL);
+            printf( "parent: %d benim pid: %d\n", pid2, getpid() );
+        }
+        else if( pid2 == 0 ){
+            // right child
+            printf( "right child: %d benim pid: %d\n", pid2, getpid() );
+        }
+        else if( pid2 < 0 ){
+            // error
+        }
+
     }
-    else if( pid == 0 ){
-        // child
-        printf( "child: %d benim pid: %d\n", pid, getpid() );
+    else if( pid1 == 0 ){
+        // left child
+        printf( "left child: %d benim pid: %d\n", pid1, getpid() );
     }
-    else if( pid < 0 ){
+    else if( pid1 < 0 ){
         // error
     }
 
