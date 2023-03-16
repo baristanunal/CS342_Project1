@@ -9,26 +9,33 @@
 #include <sys/wait.h>
 #include <stdlib.h>
 
-int create_tree( int pid, int k ){
+int create_tree( int k ){
 
-    if( pid > 0 ){
+    int pids[k];
 
-        int pids[ k ];
+    for( int i = 0; i < k; i++ ){
 
-        // parent
-        for( int i = 0; i < k; i++ ){
+        pids[i] = fork();
 
-            pids[ i ] = fork();
-            printf( "parent: %d benim pid: %d\n", pids[i], getpid() );
+        if( pids[i] == 0 ){
+            // child
+            printf( "CHILD | i: %d, child pid: %d, my pid: %d\n", i, pids[i], getpid() );
+            exit(0);
         }
 
-    }
-    else if( pid == 0 ){
-        // left child
-        printf( "child: %d benim pid: %d\n", pid, getpid() );
-    }
-    else if( pid < 0 ){
-        // error
+        else if( pids[i] > 0 ){
+            // parent
+            if( k == i + 1 ) {
+                while( wait(NULL) > 0 );
+                printf( "PARENT | i: %d, child pid: %d, my pid: %d\n", i, pids[i], getpid() );
+            }
+        }
+
+        else if( pids[i] < 0 ){
+            // error
+            printf( "ERROR!\n" );
+        }
+
     }
 
 }
@@ -36,7 +43,9 @@ int create_tree( int pid, int k ){
 int main(){
 
     int k = 10;
+    create_tree( k );
 
+    /*
     for( int i = 0; i < k; i++ ){
 
         int pid;
@@ -61,6 +70,7 @@ int main(){
         }
 
     }
+     */
 
 
 
