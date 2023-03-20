@@ -1,0 +1,29 @@
+//
+// Created by Barış Tan Ünal on 21.03.2023.
+//
+
+#ifndef CS342_PROJECT1_LINKEDLIST_H
+#define CS342_PROJECT1_LINKEDLIST_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_WORD_LENGTH 64
+struct Node {
+    struct Node* next;
+    struct Node* prev;
+    char word[MAX_WORD_LENGTH];
+    int count;
+};
+
+int getSize( struct Node* head );
+
+void freeList( struct Node* head );
+
+void insertWord( struct Node** headRef, char newWord[], int repetition );
+
+int updateOrder( struct Node* wNode );
+
+
+#endif //CS342_PROJECT1_LINKEDLIST_H
