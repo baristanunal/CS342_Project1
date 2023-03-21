@@ -76,7 +76,6 @@ int main(int argc, char *argv[]) {
 
 
     if (argc < 5 && (argc < 4 && atoi(argv[3]) != 0)) {
-        printf("usage: threadtopk <K> <outfile> <N> <infile1> .... <infileN>\n");
         exit(1);
     }
 

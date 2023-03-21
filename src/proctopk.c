@@ -86,8 +86,6 @@ int main(int argc, char *argv[]) {
         // CHILD
         if( pids[i] == 0 ){
 
-            printf( "CHILD | i: %d, child pid: %d, my pid: %d\n", i, pids[i], getpid() );
-
             inFile = fopen(inFileNames[i], "r");
 
             if( inFile == NULL ){
@@ -137,12 +135,11 @@ int main(int argc, char *argv[]) {
             exit(0);
         }
 
-        // PARENT
+            // PARENT
         else if( pids[i] > 0 ){
 
             if( k == i + 1 ) {
                 while( wait(NULL) > 0 );
-                printf( "PARENT | i: %d, child pid: %d, my pid: %d\n", i, pids[i], getpid() );
 
                 for (int j = 0; j < fileCount; j++) {
                     int inputSize = *(int *) memPtr;
@@ -186,37 +183,6 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
-
-int create_tree( int k ){
-
-    int pids[k];
-
-    for( int i = 0; i < k; i++ ){
-
-        pids[i] = fork();
-
-        if( pids[i] == 0 ){
-            // child
-            printf( "CHILD | i: %d, child pid: %d, my pid: %d\n", i, pids[i], getpid() );
-            exit(0);
-        }
-
-        else if( pids[i] > 0 ){
-            // parent
-            if( k == i + 1 ) {
-                while( wait(NULL) > 0 );
-                printf( "PARENT | i: %d, child pid: %d, my pid: %d\n", i, pids[i], getpid() );
-            }
-        }
-
-        else if( pids[i] < 0 ){
-            // error
-            printf( "ERROR!\n" );
-        }
-
-    }
-
-}
 
 
 
