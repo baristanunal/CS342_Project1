@@ -19,11 +19,13 @@ struct Node {
 
 int getSize( struct Node* head );
 
-void freeList( struct Node* head );
+void printList( struct Node* head );
 
-void insertWord( struct Node** headRef, char newWord[], int repetition );
+void deallocList( struct Node* head );
 
-int updateOrder( struct Node* wNode );
+void insertWord( struct Node** headPtr, char newWord[], int repetition );
+
+int updateOrder( struct Node* cNode );
 
 
 #endif //CS342_PROJECT1_LINKEDLIST_H

@@ -40,37 +40,5 @@ int create_tree( int k ){
 
 }
 
-int main(){
-
-    int k = 10;
-    create_tree( k );
-
-    /*
-    for( int i = 0; i < k; i++ ){
-
-        int pid;
-        pid = fork();
-
-        if( pid == 0 ){
-            // child
-            printf( "CHILD | i: %d, child pid: %d, my pid: %d\n", i, pid, getpid() );
-            exit(0);
-        }
-
-        else if( pid > 0 ){
-            // parent
-            if( k == i + 1 ) {
-                while( wait(NULL) > 0 );
-                printf( "PARENT | i: %d, child pid: %d, my pid: %d\n", i, pid, getpid() );
-            }
-        }
-
-        else if( pid < 0 ){
-            // error
-        }
-
-    }
-     */
 
 
-};

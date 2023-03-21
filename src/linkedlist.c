@@ -5,9 +5,35 @@
 #include "linkedlist.h"
 
 int getSize( struct Node* head ){
+    int size = 0;
+    struct Node *temp;
+    temp = head;
 
+    while( temp != NULL ){
+        temp = temp->next;
+        size++;
+    }
+    return size;
+}
 
+void printList( struct Node* head ){
 
+    struct Node *temp;
+    temp = head;
+
+    while( temp != NULL ){
+        printf( "%s : %d times\n", temp->word, temp->count );
+        temp = temp->next;
+    }
+}
+
+void deallocList( struct Node* head ){
+    struct Node* temp;
+    while( head != NULL ){
+        temp = head;
+        head = head->next;
+        free( temp );
+    }
 }
 
 /*
@@ -60,8 +86,54 @@ void insertWord( struct Node** headPtr, char newWord[], int repetition ){
     }
 }
 
-int updateOrder( struct Node* wNode ){
+/*
+ * UPDATE ORDER
+ * Pre-Condition: cNode is not NULL.
+ */
+int updateOrder( struct Node* cNode ){
+    
+        struct Node* temp = cNode;
 
+        while( temp->prev != NULL ) {
 
+            // a word that has a higher priority is encountered
+            if ((cNode->count < temp->prev->count) ||
+                ((cNode->count == temp->prev->count) && strcmp(temp->prev->word, cNode->word) < 0)) {
 
+                // if there is no location change
+                if( temp == cNode ){
+                    if( temp->prev == NULL ){
+                        return 1;
+                    }
+                    else{
+                        return 0;
+                    }
+                }
+
+                cNode->prev->next = cNode->next;
+
+                if (cNode->next != NULL) {
+                    cNode->next->prev = cNode->prev;
+                }
+                cNode->prev = temp->prev;
+                cNode->next = temp;
+                temp->prev = cNode;
+                cNode->prev->next = cNode;
+
+                return 0;
+            }
+            temp = temp->prev;
+        }
+
+        // cNode should become the first node
+        cNode->prev->next = cNode->next;
+        if( cNode->next != NULL ){
+            cNode->next->prev = cNode->prev;
+        }
+        cNode->prev = NULL;
+        cNode->next = temp;
+        temp->prev = cNode;
+        return 1;
 }
+
+
