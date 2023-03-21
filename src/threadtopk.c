@@ -62,7 +62,7 @@ static void* do_task(void* arg_ptr) {
 }
 
 
-/*
+
 int main(int argc, char *argv[]) {
 
     int count;                  // number of threads
@@ -166,4 +166,3 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
-*/
