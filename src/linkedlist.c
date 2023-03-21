@@ -143,11 +143,11 @@ int updateOrder( struct Node* cNode ){
         return 1;
 }
 
-void writeFile(char *o_file, struct Node* list, int desiredK) {
+void writeFile(char *outFile, struct Node* list, int desiredK) {
 
     int counter = 0;
     FILE* filePtr;
-    filePtr = fopen(o_file, "w");  //open the file with write mode.
+    filePtr = fopen(outFile, "w");  //open the file with write mode.
 
     //check for the NULL case.
     if (filePtr == NULL) {
