@@ -1,0 +1,4 @@
+
+CS342 OPERATING SYSTEMS PROJECT 1
+ Authors: Mert Ünlü (22003747) & Barış Tan Ünal (22003617)
+ Date: 21.03.2023

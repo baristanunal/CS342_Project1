@@ -142,6 +142,7 @@ int updateOrder( struct Node* cNode ){
         cNode->prev = NULL;
         cNode->next = temp;
         temp->prev = cNode;
+        temp = NULL;
         return 1;
 }
 
