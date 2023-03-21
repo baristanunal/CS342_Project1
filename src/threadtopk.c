@@ -18,6 +18,7 @@ char** inputFiles;
 struct Node** list;     //list for threads, that holds head pointers.
 int wordNumber;         //number of words that should be found depending on the K argument.
 
+char *retreason;
 
 //to store the index of the new thread which is created.
 struct arg {
@@ -49,6 +50,7 @@ static void* do_task(void* arg_ptr) {
                 ptr++;
             }
 
+
             insertWord(&tmpList, word, 1);
         }
         fclose(inputFile);
@@ -56,8 +58,9 @@ static void* do_task(void* arg_ptr) {
     list[((struct arg *) arg_ptr)->t_index] = tmpList;
 
 
-    pthread_exit(NULL);
-
+    retreason = (char *) malloc(200);
+    strcpy(retreason, "normal termination of thread");
+    pthread_exit(retreason);
 
 }
 
@@ -79,11 +82,6 @@ int main(int argc, char *argv[]) {
 
 
     count = atoi(argv[3]);    // amount of threads to be created.
-
-    if (count != (argc - 4)) {
-        printf("There must be %d input files", count);
-        exit(1);
-    }
 
     // Putting input files into global list
     inputFiles = malloc(sizeof(char *) * count);
@@ -118,40 +116,28 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    // printf("main: waiting all threads to terminate\n");
     for (int i = 0; i < count; ++i) {
         result = pthread_join(tids[i], (void **) &resultMessage);
         if (result != 0) {
             printf("thread join failed \n");
             exit(1);
         }
-        //printf("thread terminated, msg = %s\n", retmsg);
-        // we got the reason as the string pointed by retmsg.
-        // space for that was allocated in thread function.
-        // now we are freeing the allocated space.
         free(resultMessage);
     }
 
-    //printf("main: all threads terminated\n");
 
-
-    if (count > 0) {
-
-        // Parent process will use the linked list of the first thread
-        struct Node *parentList;
-        parentList = list[0];
-        for (int i = 1; i < count; ++i) {
-            struct Node *temp = list[i];
-            while (temp != NULL) {
-                insertWord(&parentList, temp->word, temp->count);
-                temp = temp->next;
-            }
+    // Parent process will use the linked list of the first thread
+    struct Node* parentList;
+    parentList = list[0];
+    for (int i = 1; i < count; i++) {
+        struct Node *temp = list[i];
+        while (temp != NULL) {
+            insertWord(&parentList, temp->word, temp->count);
+            temp = temp->next;
         }
-        writeFile(argv[2], parentList, desiredK);
-    } else {
-        // Create empty file
-        writeFile(argv[2], NULL, desiredK);
     }
+    writeFile(argv[2], parentList, desiredK);
+
 
     // deallocate input files list.
     free(inputFiles);

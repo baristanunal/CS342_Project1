@@ -42,6 +42,7 @@ void deallocList( struct Node* head ){
  * INSERT WORD
  * Pre-Condition: All letters in newWord is assumed to be in uppercase.
  */
+
 void insertWord( struct Node** headPtr, char newWord[], int repetition ){
 
     // 1. List is empty.
@@ -88,10 +89,12 @@ void insertWord( struct Node** headPtr, char newWord[], int repetition ){
     }
 }
 
+
 /*
  * UPDATE ORDER
  * Pre-Condition: cNode is not NULL.
  */
+
 int updateOrder( struct Node* cNode ){
 
         struct Node* temp = cNode;
@@ -133,10 +136,14 @@ int updateOrder( struct Node* cNode ){
         }
 
         // cNode should become the first node
-        cNode->prev->next = cNode->next;
-        if( cNode->next != NULL ){
+        if(cNode->prev != NULL) {
+            cNode->prev->next = cNode->next;
+        }
+        if(cNode->next != NULL) {
             cNode->next->prev = cNode->prev;
         }
+
+
         cNode->prev = NULL;
         cNode->next = temp;
         temp->prev = cNode;
@@ -160,18 +167,19 @@ void writeFile(char *out_file, struct Node* list, int desiredK) {
         //start traversing the list, the list is in the correct order,
         //therefore, it can start printing from the first element of the list.
         while (list != NULL) {
-            fprintf(filePtr, "%s %d", list->word, list->count);
-            counter++;
+            fprintf(filePtr, "%s %d", temp->word, temp->count);
 
             //check for K, if not desired, no extra words should be printed.
-            if (list->next != NULL && counter > desiredK) {
+            if (temp->next != NULL && counter <= desiredK) {
 
                 //continue traversing the list.
                 fputs("\n", filePtr);
-                list = list->next;
+                temp = temp->next;
             } else {
                 break;
             }
+            counter++;
+
         }
         fclose(filePtr); //close the file.
     }
