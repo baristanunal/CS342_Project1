@@ -112,12 +112,7 @@ int updateOrder( struct Node* cNode ){
 
                 // if there is no location change
                 if( temp == cNode ){
-                    if( temp->prev == NULL ){
-                        return 1;
-                    }
-                    else{
-                        return 0;
-                    }
+                    return 0;
                 }
 
                 cNode->prev->next = cNode->next;
