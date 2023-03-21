@@ -49,7 +49,7 @@ int create_tree( int k ){
     }
 
 }
-
+/*
 char** inFileNames;
 
 int main(int argc, char *argv[]) {
@@ -112,7 +112,7 @@ int main(int argc, char *argv[]) {
     }
 
 }
-
+*/
 
 
 

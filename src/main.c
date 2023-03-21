@@ -13,6 +13,7 @@ int main( int argc, char** argv ){
     struct Node** headPtr = &head;
 
     insertWord( headPtr, "abc", 5 );
+    insertWord( headPtr, "abc", 5 );
     insertWord( headPtr, "def", 2 );
     insertWord( headPtr, "def", 4);
     insertWord(headPtr, "xyz", 10);

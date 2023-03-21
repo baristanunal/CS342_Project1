@@ -96,6 +96,11 @@ int updateOrder( struct Node* cNode ){
 
         struct Node* temp = cNode;
 
+        // if cNode is already the first node
+        if( temp->prev == NULL ){
+            return 1;
+        }
+
         while( temp->prev != NULL ) {
 
             // a word that has a higher priority is encountered
@@ -147,8 +152,8 @@ void writeFile(char *o_file, struct Node* list, int desiredK) {
     //check for the NULL case.
     if (filePtr == NULL) {
         printf("File cannot be opened!");
-    } else {
-
+    }
+    else {
         //successfully opened the file, write the data into the file.
         //print the word and its frequency.
 
