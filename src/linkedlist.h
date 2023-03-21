@@ -29,5 +29,8 @@ void insertWord( struct Node** headPtr, char newWord[], int repetition );
 
 int updateOrder( struct Node* cNode );
 
+void writeFile(char *o_file, struct Node* list, int desiredK);
+
+
 
 #endif //CS342_PROJECT1_LINKEDLIST_H

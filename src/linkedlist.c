@@ -138,4 +138,38 @@ int updateOrder( struct Node* cNode ){
         return 1;
 }
 
+void writeFile(char *o_file, struct Node* list, int desiredK) {
+
+    int counter = 0;
+    FILE* filePtr;
+    filePtr = fopen(o_file, "w");  //open the file with write mode.
+
+    //check for the NULL case.
+    if (filePtr == NULL) {
+        printf("File cannot be opened!");
+    } else {
+
+        //successfully opened the file, write the data into the file.
+        //print the word and its frequency.
+
+        //start traversing the list, the list is in the correct order,
+        //therefore, it can start printing from the first element of the list.
+        while (list != NULL) {
+            fprintf(filePtr, "%s %d", list->word, list->count);
+            counter++;
+
+            //check for K, if not desired, no extra words should be printed.
+            if (list->next != NULL && counter > desiredK) {
+
+                //continue traversing the list.
+                fputs("\n", filePtr);
+                list = list->next;
+            } else {
+                break;
+            }
+        }
+        fclose(filePtr); //close the file.
+    }
+}
+
 
