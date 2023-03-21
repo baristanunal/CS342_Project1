@@ -1,6 +1,8 @@
-//
-// Created by Barış Tan Ünal on 21.03.2023.
-//
+/*
+ * CS342 OPERATING SYSTEMS PROJECT 1
+ * Authors: Mert Ünlü & Barış Tan Ünal
+ * Date: 14.03.2023
+*/
 
 #include "linkedlist.h"
 
@@ -91,7 +93,7 @@ void insertWord( struct Node** headPtr, char newWord[], int repetition ){
  * Pre-Condition: cNode is not NULL.
  */
 int updateOrder( struct Node* cNode ){
-    
+
         struct Node* temp = cNode;
 
         while( temp->prev != NULL ) {

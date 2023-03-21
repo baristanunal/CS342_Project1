@@ -1,6 +1,8 @@
-//
-// Created by Barış Tan Ünal on 21.03.2023.
-//
+/*
+ * CS342 OPERATING SYSTEMS PROJECT 1
+ * Authors: Mert Ünlü & Barış Tan Ünal
+ * Date: 14.03.2023
+*/
 
 #ifndef CS342_PROJECT1_LINKEDLIST_H
 #define CS342_PROJECT1_LINKEDLIST_H
