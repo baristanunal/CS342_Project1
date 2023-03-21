@@ -155,6 +155,7 @@ void writeFile(char *out_file, struct Node* list, int desiredK) {
     int counter = 0;
     FILE* filePtr;
     filePtr = fopen(out_file, "w");  //open the file with write mode.
+    struct Node* temp = list;
 
     //check for the NULL case.
     if (filePtr == NULL) {
